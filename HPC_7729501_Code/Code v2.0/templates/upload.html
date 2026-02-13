@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alzheimer's Disease Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .error {
+            color: red;
+        }
+        .predictions {
+            margin-top: 20px;
+            text-align: left;
+        }
+        .predictions h3 {
+            margin-bottom: 10px;
+        }
+        .predictions ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .predictions li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Alzheimer's Disease Prediction</h1>
+        <p>Upload an MRI image to predict the stage of Alzheimer's Disease.</p>
+        
+        <form method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <br><br>
+            <input type="submit" value="Predict">
+        </form>
+        
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        
+        {% if predictions %}
+            <div class="predictions">
+                <h3>Prediction Results:</h3>
+                <ul>
+                    <li><strong>Decision Tree:</strong> {{ predictions['Decision Tree'] }}</li>
+                    <li><strong>Random Forest:</strong> {{ predictions['Random Forest'] }}</li>
+                    <li><strong>ANN:</strong> {{ predictions['ANN']['label'] }}
+                        <ul>
+                            {% for class_name, prob in zip(class_names, predictions['ANN']['probabilities']) %}
+                                <li>{{ class_name }}: {{ prob }}</li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                    <li><strong>CNN:</strong> {{ predictions['CNN']['label'] }}
+                        <ul>
+                            {% for class_name, prob in zip(class_names, predictions['CNN']['probabilities']) %}
+                                <li>{{ class_name }}: {{ prob }}</li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
